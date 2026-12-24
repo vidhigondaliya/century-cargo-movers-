@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Registration | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h1 style="margin-top: 0; color: var(--ccm-navy);">Customer Registration</h1>
+    <p>Create a customer account to submit transport requests and track shipments.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small class="form-help">{{ field.help_text }}</small>
+                {% endif %}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">Register Account</button>
+    </form>
+
+    <p style="margin-top: 1rem;">
+        Already registered? <a href="{% url 'accounts:login' %}">Sign in</a>.
+    </p>
+</div>
+{% endblock %}

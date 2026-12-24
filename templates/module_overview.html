@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module_name }} | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">{{ module_badge }}</span>
+    <h1>{{ module_name }}</h1>
+    <p>{{ module_description }}</p>
+    <div class="hero-actions">
+        <a href="{% url 'core:home' %}" class="btn btn-secondary">Back to Home</a>
+        <a href="{% url 'accounts:profile' %}" class="btn btn-primary">My Account</a>
+    </div>
+</section>
+
+<section class="grid grid-2">
+    <div class="card">
+        <h3>Module Scope &amp; Role Access</h3>
+        <p><strong>Primary Role:</strong> {{ module_role }}</p>
+        <p><strong>Current Status:</strong> <span class="badge badge-amber">{{ module_status }}</span></p>
+        <p>{{ module_access_note }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Planned Capabilities</h3>
+        <ul class="clean-list">
+            {% for item in planned_features %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

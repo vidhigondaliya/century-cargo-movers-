@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Track Shipment | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>Quick Shipment Tracking</h1>
+    <p>Enter your Century Cargo Movers Tracking ID to check current shipment status.</p>
+</section>
+
+<div class="grid grid-2">
+    <div class="card form-card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ form.tracking_code.id_for_label }}">{{ form.tracking_code.label }}</label>
+                {{ form.tracking_code }}
+                {% if form.tracking_code.help_text %}
+                    <small class="form-help">{{ form.tracking_code.help_text }}</small>
+                {% endif %}
+                {{ form.tracking_code.errors }}
+            </div>
+            <button type="submit" class="btn btn-primary">Check Status</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Lookup Result</h3>
+        {% if lookup_result %}
+            <p><span class="badge badge-success">{{ lookup_result.tracking_code }}</span></p>
+            <p><strong>{{ lookup_result.status }}</strong></p>
+            <p>{{ lookup_result.detail }}</p>
+        {% else %}
+            <p>Submit a valid tracking ID (for example, <code>TRK-20261224-1001</code>) to inspect tracking status.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

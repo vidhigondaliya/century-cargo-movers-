@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Shipment Workflow | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">End-to-End Operations</span>
+    <h1>Core Shipment Lifecycle</h1>
+    <p>Every consignment moves cleanly from initial transport request through quoting, confirmed booking, and live delivery tracking.</p>
+</section>
+
+<section class="card">
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>Responsible Role</th>
+                    <th>Operational Activity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stage, role, desc in workflow_steps %}
+                    <tr>
+                        <td><strong>{{ stage }}</strong></td>
+                        <td><span class="badge">{{ role }}</span></td>
+                        <td>{{ desc }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

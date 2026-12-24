@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Transport Services | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">Freight &amp; Cargo Services</span>
+    <h1>Transport Capabilities &amp; Fleet Classes</h1>
+    <p>Standardized cargo categories and fleet allocations designed for accurate quoting and safe transit.</p>
+</section>
+
+<section class="grid grid-2">
+    <div class="card">
+        <h3>Supported Cargo Categories</h3>
+        <ul class="clean-list">
+            {% for name, desc in cargo_categories %}
+                <li><strong>{{ name }}:</strong> {{ desc }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Fleet &amp; Vehicle Classes</h3>
+        <ul class="clean-list">
+            {% for name, desc in fleet_classes %}
+                <li><strong>{{ name }}:</strong> {{ desc }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

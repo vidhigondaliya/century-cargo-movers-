@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">Week 1 &bull; Platform Foundation</span>
+    <h1>Century Cargo Movers Transport &amp; Shipment Management</h1>
+    <p>
+        A unified web platform connecting Customers, Transport Staff, and Administrators across
+        transportation requests, structured quotations, confirmed bookings, and live shipment tracking.
+    </p>
+    <div class="hero-actions">
+        <a href="{% url 'core:quick_track' %}" class="btn btn-primary">Track a Shipment</a>
+        <a href="{% url 'core:workflow' %}" class="btn btn-secondary">Explore Workflow</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Create Customer Account</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section-header">
+    <h2>User Roles &amp; Portals</h2>
+    <p>Role-based access control isolates customer data, staff dispatch queues, and administrative oversight.</p>
+</section>
+
+<section class="grid grid-3">
+    <article class="card">
+        <span class="badge">Role 1</span>
+        <h3 style="margin-top: 0.6rem;">Customer Portal</h3>
+        <p>Submit cargo transport requests with pickup/delivery details, review staff quotations, confirm bookings, and track shipments.</p>
+        <a href="{% url 'customers:home' %}" class="btn btn-secondary">Open Customer Area</a>
+    </article>
+
+    <article class="card">
+        <span class="badge badge-amber">Role 2</span>
+        <h3 style="margin-top: 0.6rem;">Transport Staff Portal</h3>
+        <p>Triage incoming requests, generate freight quotations, manage confirmed bookings, and post live delivery milestones.</p>
+        <a href="{% url 'transport_requests:home' %}" class="btn btn-secondary">Open Staff Operations</a>
+    </article>
+
+    <article class="card">
+        <span class="badge badge-success">Role 3</span>
+        <h3 style="margin-top: 0.6rem;">Administrator Dashboard</h3>
+        <p>Manage customer records, configure staff accounts and permissions, and oversee end-to-end shipment operations.</p>
+        <a href="{% url 'administration:home' %}" class="btn btn-secondary">Open Admin Portal</a>
+    </article>
+</section>
+
+<section class="section-header">
+    <h2>System Initialization Status</h2>
+    <p>Verified Week 1 Django configuration for <code>CenturyCargoMovers</code>.</p>
+</section>
+
+<section class="grid grid-2">
+    <div class="card">
+        <h3>Registered Modules ({{ registered_apps|length }})</h3>
+        <ul class="clean-list">
+            {% for app_name in registered_apps %}
+                <li><code>{{ app_name }}</code></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Database &amp; Directory Readiness</h3>
+        <ul class="clean-list">
+            <li>SQLite Connection:
+                {% if db_connected %}
+                    <span class="badge badge-success">Connected</span>
+                {% else %}
+                    <span class="badge badge-amber">Disconnected</span>
+                {% endif %}
+            </li>
+            <li><code>templates/</code> folder: {% if folders_configured.templates %}Ready{% else %}Missing{% endif %}</li>
+            <li><code>static/</code> folder: {% if folders_configured.static %}Ready{% else %}Missing{% endif %}</li>
+            <li><code>media/</code> folder: {% if folders_configured.media %}Ready{% else %}Missing{% endif %}</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

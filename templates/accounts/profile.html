@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>Account Profile</h1>
+    <p>Signed-in user details and assigned operational role.</p>
+</section>
+
+<div class="card form-card">
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Full Name:</strong> {{ user.get_full_name|default:"Not provided" }}</p>
+    <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+    <p><strong>Assigned Role:</strong> <span class="badge badge-success">{{ user_role }}</span></p>
+</div>
+{% endblock %}

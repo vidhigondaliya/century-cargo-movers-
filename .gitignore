@@ -1,0 +1,28 @@
+# Python / Virtual Environment
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django local database & collected static
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+
+# Private uploads & media
+media/*
+!media/.gitkeep
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS artifacts
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

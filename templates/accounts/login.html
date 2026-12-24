@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <h1 style="margin-top: 0; color: var(--ccm-navy);">Sign In</h1>
+    <p>Access your Customer, Transport Staff, or Administrator portal.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+
+    <p style="margin-top: 1rem;">
+        New customer? <a href="{% url 'accounts:register' %}">Create an account</a>.
+    </p>
+</div>
+{% endblock %}
