@@ -481,19 +481,10 @@ a:hover {
 .footer-inner {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    text-align: center;
     gap: 0.75rem;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.footer-links a {
-    color: rgba(255, 255, 255, 0.85);
 }
 
 /* Responsive Navigation */
