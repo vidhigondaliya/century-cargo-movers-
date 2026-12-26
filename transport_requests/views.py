@@ -11,7 +11,7 @@ def home(request):
         module_badge='transport_requests app',
         module_description='Structured cargo intake capturing pickup/delivery addresses, schedules, cargo categories, weight, dimensions, and handling notes.',
         module_role='Customer (Submit / View Own) & Transport Staff (Triage Queue)',
-        module_status='Week 1 Initialized',
+        module_status='Active Portal Module',
         module_access_note='Requires authentication. Customers submit requests; Transport Staff triage incoming submissions.',
         planned_features=[
             'Multi-section transport request intake form with cargo validation',

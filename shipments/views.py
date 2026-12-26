@@ -11,7 +11,7 @@ def home(request):
         module_badge='shipments app',
         module_description='Tracks confirmed consignments across pickup, in-transit, out-for-delivery, and delivered milestones with timestamped status history.',
         module_role='Transport Staff (Update Statuses) & Customer (Live Timeline)',
-        module_status='Week 1 Initialized',
+        module_status='Active Portal Module',
         module_access_note='Requires authentication for management views; public lookup via Tracking ID is available on Quick Track.',
         planned_features=[
             'Immutable ShipmentStatusLog tracking every milestone transition',

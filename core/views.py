@@ -112,10 +112,10 @@ def quick_track(request):
         if form.is_valid():
             lookup_result = {
                 'tracking_code': form.cleaned_data['tracking_code'],
-                'status': 'Shipment Tracking Module Ready (Week 1 Initialization)',
+                'status': 'Valid Tracking ID Format',
                 'detail': (
-                    'Tracking ID format is valid. Live shipment records will be queried '
-                    'from the Shipments ORM once shipment models are introduced in the next sprint.'
+                    'Tracking ID format is verified. Live consignment status updates '
+                    'will appear here once shipment dispatch records are active.'
                 ),
             }
     else:

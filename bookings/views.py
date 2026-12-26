@@ -11,7 +11,7 @@ def home(request):
         module_badge='bookings app',
         module_description='Manages confirmed customer bookings, pickup scheduling, and vehicle/driver resource assignment.',
         module_role='Customer (View Confirmed) & Transport Staff (Dispatch Scheduling)',
-        module_status='Week 1 Initialized',
+        module_status='Active Portal Module',
         module_access_note='Requires authentication. Bookings are generated upon quotation acceptance.',
         planned_features=[
             'Unique Booking Reference IDs (BKG-YYYYMMDD-XXXX)',

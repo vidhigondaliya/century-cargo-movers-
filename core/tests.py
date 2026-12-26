@@ -48,9 +48,11 @@ class ProjectSetupAndCorePagesTests(TestCase):
             self.assertContains(response, 'name="viewport"')
             self.assertContains(response, 'data-nav-toggle')
             self.assertContains(response, 'css/styles.css')
+            self.assertContains(response, 'images/logo.svg')
 
         home_resp = self.client.get(reverse('core:home'))
         self.assertContains(home_resp, 'Connected')
+        self.assertNotContains(home_resp, 'Week 1')
 
     def test_quick_track_valid_and_invalid_inputs(self):
         valid_resp = self.client.post(

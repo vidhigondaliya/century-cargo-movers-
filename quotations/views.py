@@ -11,7 +11,7 @@ def home(request):
         module_badge='quotations app',
         module_description='Freight quotation preparation by Transport Staff and transparent quote review, acceptance, or revision requests by Customers.',
         module_role='Transport Staff (Create / Issue) & Customer (Accept / Decline / Revise)',
-        module_status='Week 1 Initialized',
+        module_status='Active Portal Module',
         module_access_note='Requires authentication. Only Transport Staff/Admin can issue quotes; Customers respond to their own quotes.',
         planned_features=[
             'Itemized freight pricing, transit estimate, and quote validity window',
