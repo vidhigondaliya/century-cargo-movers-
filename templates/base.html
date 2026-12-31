@@ -31,30 +31,32 @@
             </button>
 
             <nav id="primary-nav" class="nav-menu" data-nav-menu aria-label="Primary Navigation">
-                <a href="{% url 'core:home' %}" class="nav-link">Home</a>
-                <a href="{% url 'core:about' %}" class="nav-link">About</a>
-                <a href="{% url 'core:services' %}" class="nav-link">Transport Services</a>
-                <a href="{% url 'core:service_areas' %}" class="nav-link">Service Areas</a>
-                <a href="{% url 'core:contact' %}" class="nav-link">Contact</a>
-                <a href="{% url 'core:quick_track' %}" class="nav-link">Track</a>
+                {% with current_url=request.resolver_match.view_name %}
+                <a href="{% url 'core:home' %}" class="nav-link {% if current_url == 'core:home' %}active{% endif %}">Home</a>
+                <a href="{% url 'core:about' %}" class="nav-link {% if current_url == 'core:about' %}active{% endif %}">About</a>
+                <a href="{% url 'core:services' %}" class="nav-link {% if current_url == 'core:services' %}active{% endif %}">Transport Services</a>
+                <a href="{% url 'core:service_areas' %}" class="nav-link {% if current_url == 'core:service_areas' %}active{% endif %}">Service Areas</a>
+                <a href="{% url 'core:contact' %}" class="nav-link {% if current_url == 'core:contact' %}active{% endif %}">Contact</a>
+                <a href="{% url 'core:quick_track' %}" class="nav-link {% if current_url == 'core:quick_track' %}active{% endif %}">Track</a>
 
                 {% if user.is_authenticated %}
-                    <a href="{% url 'transport_requests:home' %}" class="nav-link">My Requests</a>
-                    <a href="{% url 'shipments:home' %}" class="nav-link">Shipments</a>
+                    <a href="{% url 'transport_requests:home' %}" class="nav-link {% if current_url == 'transport_requests:home' %}active{% endif %}">My Requests</a>
+                    <a href="{% url 'shipments:home' %}" class="nav-link {% if current_url == 'shipments:home' %}active{% endif %}">Shipments</a>
                     {% if user.is_staff or user.is_superuser %}
-                        <a href="{% url 'administration:inquiries' %}" class="nav-link">Inquiries</a>
-                        <a href="{% url 'administration:home' %}" class="nav-link">Admin Portal</a>
+                        <a href="{% url 'administration:inquiries' %}" class="nav-link {% if current_url == 'administration:inquiries' %}active{% endif %}">Inquiries</a>
+                        <a href="{% url 'administration:home' %}" class="nav-link {% if current_url == 'administration:home' %}active{% endif %}">Admin Portal</a>
                     {% endif %}
-                    <a href="{% url 'accounts:profile' %}" class="nav-link">{{ user.username }}</a>
+                    <a href="{% url 'accounts:profile' %}" class="nav-link {% if current_url == 'accounts:profile' %}active{% endif %}">{{ user.username }}</a>
                     <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
                         {% csrf_token %}
                         <button type="submit" class="btn-link-nav">Logout</button>
                     </form>
                 {% else %}
                     <a href="{% url 'core:request_quote' %}" class="nav-cta">Request a Quote</a>
-                    <a href="{% url 'accounts:login' %}" class="nav-link">Login</a>
-                    <a href="{% url 'accounts:register' %}" class="nav-link">Register</a>
+                    <a href="{% url 'accounts:login' %}" class="nav-link {% if current_url == 'accounts:login' %}active{% endif %}">Login</a>
+                    <a href="{% url 'accounts:register' %}" class="nav-link {% if current_url == 'accounts:register' %}active{% endif %}">Register</a>
                 {% endif %}
+                {% endwith %}
             </nav>
         </div>
     </header>
