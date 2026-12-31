@@ -1,22 +1,19 @@
-from django.apps import apps
-from django.conf import settings
+from django.contrib import messages
 from django.db import connection
 from django.db.utils import OperationalError
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
-from .forms import QuickTrackForm
+from .forms import ContactInquiryForm, QuickTrackForm, QuoteRequestForm
 
 
-PROJECT_MODULES = [
-    'core',
-    'accounts',
-    'customers',
-    'transport_requests',
-    'quotations',
-    'bookings',
-    'shipments',
-    'administration',
-]
+COMPANY_CONTACT = {
+    'company_name': 'Century Cargo Movers',
+    'address': 'Plot 42, Ring Road Freight Terminal, Surat, Gujarat 395002',
+    'phone': '+91 261 555 0190',
+    'dispatch_phone': '+91 261 555 0195',
+    'email': 'support@centurycargomovers.com',
+    'hours': 'Monday – Saturday, 08:00 AM – 08:00 PM IST',
+}
 
 
 def _database_is_connected() -> bool:
@@ -28,8 +25,18 @@ def _database_is_connected() -> bool:
         return False
 
 
-def render_module_overview(request, *, module_name, module_badge, module_description, module_role, module_status, module_access_note, planned_features):
-    """Shared renderer for Week 1 initialized module overview pages."""
+def render_module_overview(
+    request,
+    *,
+    module_name,
+    module_badge,
+    module_description,
+    module_role,
+    module_status,
+    module_access_note,
+    planned_features,
+):
+    """Shared renderer for portal module overview pages."""
     return render(
         request,
         'module_overview.html',
@@ -46,48 +53,178 @@ def render_module_overview(request, *, module_name, module_badge, module_descrip
 
 
 def home(request):
-    """Render the Century Cargo Movers landing page with system setup status."""
-    registered_apps = [
-        app_config.name
-        for app_config in apps.get_app_configs()
-        if app_config.name in PROJECT_MODULES
+    """Render the Century Cargo Movers public home page."""
+    featured_services = [
+        ('Full Truckload (FTL)', 'Dedicated trucks for large commercial consignments with direct door-to-door transit.'),
+        ('Part-Load / LTL Freight', 'Cost-effective consolidated shipping for palletized and medium-volume business cargo.'),
+        ('Express Point-to-Point', 'Priority scheduled pickups and time-sensitive inter-city cargo movement.'),
+        ('Fragile & Equipment Care', 'Protective crating, cushioned strapping, and supervised loading for sensitive goods.'),
     ]
-    folders_configured = {
-        'templates': any(d.exists() for d in settings.TEMPLATES[0]['DIRS']),
-        'static': any(d.exists() for d in settings.STATICFILES_DIRS),
-        'media': settings.MEDIA_ROOT.exists(),
-    }
+    coverage_highlights = [
+        ('Western Industrial Corridor', 'Surat, Ahmedabad, Vadodara, Vapi, Mumbai, Pune'),
+        ('Northern & Central Lanes', 'Delhi NCR, Jaipur, Indore, Nagpur'),
+        ('Southern Logistics Hubs', 'Bengaluru, Chennai, Hyderabad'),
+    ]
     return render(
         request,
         'core/home.html',
         {
+            'featured_services': featured_services,
+            'coverage_highlights': coverage_highlights,
+            'contact': COMPANY_CONTACT,
             'db_connected': _database_is_connected(),
-            'registered_apps': registered_apps,
-            'folders_configured': folders_configured,
+        },
+    )
+
+
+def about(request):
+    """Render the About Century Cargo Movers page."""
+    pillars = [
+        ('Safety-First Cargo Handling', 'Every shipment undergoes weight, dimension, and packaging verification prior to dispatch.'),
+        ('Transparent Freight Quoting', 'Clear, itemized quotations before booking confirmation—no hidden transit surcharges.'),
+        ('Milestone Tracking Visibility', 'Structured status updates from pickup scheduling through final delivery.'),
+        ('Role-Driven Operations', 'Dedicated portals for Customers, Transport Staff, and Administrators.'),
+    ]
+    return render(
+        request,
+        'core/about.html',
+        {
+            'pillars': pillars,
+            'contact': COMPANY_CONTACT,
         },
     )
 
 
 def services(request):
-    """Display Century Cargo Movers freight service categories and fleet classes."""
+    """Display Century Cargo Movers transport service descriptions, cargo categories, and fleet."""
+    service_offerings = [
+        (
+            'Full Truckload (FTL)',
+            'Dedicated vehicle allocation for high-volume factory, warehouse, or commercial shipments requiring direct origin-to-destination movement.',
+            'Best for 3+ tons or full-container loads',
+        ),
+        (
+            'Part-Load / LTL Consolidation',
+            'Pay only for the cargo space you use while benefiting from scheduled trunk-line departures and hub consolidation.',
+            'Best for 100 kg – 2,500 kg consignments',
+        ),
+        (
+            'Express Commercial Cargo',
+            'Priority pickup windows and accelerated highway routing for urgent spare parts, retail restocks, and time-critical B2B goods.',
+            'Next-day / priority corridor transit',
+        ),
+        (
+            'Fragile & Specialized Handling',
+            'Supervised loading, shock-protected placement, and moisture-safe enclosed containers for electronics, medical, or laboratory equipment.',
+            'High-care enclosed transport',
+        ),
+    ]
     cargo_categories = [
-        ('General Commercial Freight', 'Boxed goods, retail stock, and non-perishable commercial cargo.'),
-        ('Fragile & High-Value Goods', 'Electronics, glassware, and equipment with protective handling.'),
-        ('Palletized & Bulk Loads', 'Standardized pallets and warehouse-to-warehouse freight.'),
-        ('Scheduled Commercial Moves', 'Time-bound B2B consignments with milestone tracking.'),
+        ('General Commercial Freight', 'Boxed goods, retail stock, textiles, and non-perishable commercial cargo.'),
+        ('Fragile & High-Value Goods', 'Electronics, precision instruments, and delicate equipment with protective handling.'),
+        ('Palletized & Bulk Loads', 'Standardized pallets and warehouse-to-warehouse industrial freight.'),
+        ('Scheduled Business Moves', 'Recurring B2B consignments with milestone tracking and dispatch coordination.'),
     ]
     fleet_classes = [
-        ('Light Cargo Van', 'Ideal for urban parcel batches and urgent point-to-point deliveries.'),
-        ('14ft Closed Box Truck', 'Weather-protected mid-volume freight across regional corridors.'),
-        ('20ft Container Truck', 'Heavy commercial and palletized long-haul transport.'),
-        ('Flatbed Carrier', 'Oversized industrial machinery and construction materials.'),
+        ('Light Cargo Van (Up to 1.5 Tons)', 'Urban pickups, parcel batches, and rapid point-to-point deliveries.'),
+        ('14ft Closed Box Truck (Up to 3.5 Tons)', 'Weather-protected mid-volume freight across regional corridors.'),
+        ('20ft Container Truck (Up to 9 Tons)', 'Heavy commercial and palletized long-haul transport.'),
+        ('Flatbed & Heavy Carrier (15+ Tons)', 'Oversized industrial machinery and structural cargo.'),
     ]
     return render(
         request,
         'core/services.html',
         {
+            'service_offerings': service_offerings,
             'cargo_categories': cargo_categories,
             'fleet_classes': fleet_classes,
+        },
+    )
+
+
+def service_areas(request):
+    """Display pickup and delivery service coverage regions and transit lanes."""
+    coverage_zones = [
+        {
+            'region': 'West India Core Hub (Daily Departures)',
+            'cities': 'Surat, Ahmedabad, Vadodara, Bharuch, Vapi, Rajkot, Mumbai, Navi Mumbai, Thane, Pune, Nashik',
+            'pickup_window': 'Same-day pickup available for bookings confirmed before 12:00 PM',
+            'transit_sla': '1 – 2 business days',
+        },
+        {
+            'region': 'North & Central Express Corridors',
+            'cities': 'Delhi NCR, Gurugram, Noida, Jaipur, Udaipur, Indore, Bhopal, Nagpur',
+            'pickup_window': 'Scheduled next-morning dispatch windows',
+            'transit_sla': '2 – 4 business days',
+        },
+        {
+            'region': 'South India Commercial Hubs',
+            'cities': 'Bengaluru, Chennai, Hyderabad, Coimbatore, Kochi',
+            'pickup_window': 'Scheduled container & part-load departures',
+            'transit_sla': '3 – 5 business days',
+        },
+    ]
+    return render(
+        request,
+        'core/service_areas.html',
+        {
+            'coverage_zones': coverage_zones,
+            'contact': COMPANY_CONTACT,
+        },
+    )
+
+
+def contact(request):
+    """Display contact details and handle ContactInquiry submissions."""
+    if request.method == 'POST':
+        form = ContactInquiryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'Thank you for contacting Century Cargo Movers. Our dispatch team will respond shortly.',
+            )
+            return redirect('core:contact')
+    else:
+        form = ContactInquiryForm()
+
+    return render(
+        request,
+        'core/contact.html',
+        {
+            'form': form,
+            'contact': COMPANY_CONTACT,
+        },
+    )
+
+
+def request_quote(request):
+    """Handle public Request a Quote submissions and link visitors to registration/portal."""
+    if request.method == 'POST':
+        form = QuoteRequestForm(request.POST)
+        if form.is_valid():
+            inquiry = form.save()
+            messages.success(
+                request,
+                f'Quote request submitted ({inquiry.reference_code}). Register or sign in to track quotations online.',
+            )
+            return render(
+                request,
+                'core/request_quote.html',
+                {
+                    'form': QuoteRequestForm(),
+                    'submitted_inquiry': inquiry,
+                },
+            )
+    else:
+        form = QuoteRequestForm()
+
+    return render(
+        request,
+        'core/request_quote.html',
+        {
+            'form': form,
+            'submitted_inquiry': None,
         },
     )
 

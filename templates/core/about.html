@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">About Century Cargo Movers</span>
+    <h1>Built for Accountable, Transparent Freight Operations</h1>
+    <p>
+        Century Cargo Movers combines experienced road-transport operations with a modern digital portal,
+        eliminating quotation delays and giving businesses complete visibility over every consignment.
+    </p>
+    <div class="hero-actions">
+        <a href="{% url 'core:services' %}" class="btn btn-primary">Explore Transport Services</a>
+        <a href="{% url 'core:service_areas' %}" class="btn btn-secondary">View Service Areas</a>
+        <a href="{% url 'core:contact' %}" class="btn btn-secondary">Contact Our Team</a>
+    </div>
+</section>
+
+<section class="section-header">
+    <h2>Our Operational Principles</h2>
+    <p>Why manufacturers, distributors, and commercial shippers rely on Century Cargo Movers.</p>
+</section>
+
+<section class="grid grid-2">
+    {% for title, desc in pillars %}
+        <article class="card">
+            <h3>{{ title }}</h3>
+            <p>{{ desc }}</p>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="section-header">
+    <h2>Ready to Ship with Us?</h2>
+    <p>Start with an instant public quote inquiry or register a customer account to manage bookings online.</p>
+</section>
+
+<div class="card">
+    <p><strong>Headquarters &amp; Dispatch Hub:</strong> {{ contact.address }}</p>
+    <p><strong>Dispatch Desk:</strong> {{ contact.phone }} &bull; <strong>Email:</strong> {{ contact.email }}</p>
+    <div class="hero-actions" style="margin-top: 1rem;">
+        <a href="{% url 'core:request_quote' %}" class="btn btn-primary">Request a Quote</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-navy">Register Customer Account</a>
+    </div>
+</div>
+{% endblock %}

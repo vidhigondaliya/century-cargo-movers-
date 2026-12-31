@@ -1,3 +1,6 @@
+from django.shortcuts import render
+
+from core.models import ContactInquiry, QuoteInquiry
 from core.permissions import staff_or_admin_required
 from core.views import render_module_overview
 
@@ -18,4 +21,17 @@ def home(request):
             'Transport Staff account provisioning and permission management',
             'Global request, quotation, booking, and shipment SLA monitoring',
         ],
+    )
+
+
+@staff_or_admin_required
+def inquiries(request):
+    """Display public Contact and Quote inquiries to authorized Staff/Administrators."""
+    return render(
+        request,
+        'administration/inquiries.html',
+        {
+            'quote_inquiries': QuoteInquiry.objects.all()[:25],
+            'contact_inquiries': ContactInquiry.objects.all()[:25],
+        },
     )

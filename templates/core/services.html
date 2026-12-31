@@ -5,8 +5,33 @@
 {% block content %}
 <section class="hero">
     <span class="hero-eyebrow">Freight &amp; Cargo Services</span>
-    <h1>Transport Capabilities &amp; Fleet Classes</h1>
-    <p>Standardized cargo categories and fleet allocations designed for accurate quoting and safe transit.</p>
+    <h1>Transport Services, Cargo Categories &amp; Fleet Classes</h1>
+    <p>Tailored freight options engineered for safe handling, predictable transit schedules, and transparent quoting.</p>
+    <div class="hero-actions">
+        <a href="{% url 'core:request_quote' %}" class="btn btn-primary">Request a Quote</a>
+        <a href="{% url 'transport_requests:home' %}" class="btn btn-secondary">Portal Transport Request</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Register Account</a>
+    </div>
+</section>
+
+<section class="section-header">
+    <h2>Freight Service Offerings</h2>
+    <p>Select the transport mode matching your shipment volume, urgency, and handling requirements.</p>
+</section>
+
+<section class="grid grid-2">
+    {% for title, desc, highlight in service_offerings %}
+        <article class="card">
+            <span class="badge badge-amber">{{ highlight }}</span>
+            <h3 style="margin-top: 0.65rem;">{{ title }}</h3>
+            <p>{{ desc }}</p>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="section-header">
+    <h2>Cargo &amp; Fleet Specifications</h2>
+    <p>Standardized cargo categories and fleet allocations used in quotations and dispatch.</p>
 </section>
 
 <section class="grid grid-2">

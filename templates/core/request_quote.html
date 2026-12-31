@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Request a Quote | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">Freight Quotation Intake</span>
+    <h1>Request a Transport Quote</h1>
+    <p>Share your pickup location, destination, cargo type, and weight. Our pricing team will prepare an itemized quotation.</p>
+    <div class="hero-actions">
+        <a href="{% url 'transport_requests:home' %}" class="btn btn-secondary">Go to Customer Request Portal</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary">Register Customer Account</a>
+        {% endif %}
+    </div>
+</section>
+
+<div class="grid grid-2">
+    <div class="card">
+        <h3>Cargo &amp; Route Details</h3>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="{{ form.contact_name.id_for_label }}">{{ form.contact_name.label }}</label>
+                    {{ form.contact_name }}
+                    {{ form.contact_name.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="{{ form.pickup_city.id_for_label }}">{{ form.pickup_city.label }}</label>
+                    {{ form.pickup_city }}
+                    {{ form.pickup_city.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.delivery_city.id_for_label }}">{{ form.delivery_city.label }}</label>
+                    {{ form.delivery_city }}
+                    {{ form.delivery_city.errors }}
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="{{ form.service_type.id_for_label }}">{{ form.service_type.label }}</label>
+                    {{ form.service_type }}
+                    {{ form.service_type.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.estimated_weight_kg.id_for_label }}">{{ form.estimated_weight_kg.label }}</label>
+                    {{ form.estimated_weight_kg }}
+                    {{ form.estimated_weight_kg.errors }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.preferred_pickup_date.id_for_label }}">{{ form.preferred_pickup_date.label }}</label>
+                {{ form.preferred_pickup_date }}
+                {{ form.preferred_pickup_date.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.cargo_notes.id_for_label }}">{{ form.cargo_notes.label }}</label>
+                {{ form.cargo_notes }}
+                {{ form.cargo_notes.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Quote Request</button>
+        </form>
+    </div>
+
+    <div class="card">
+        {% if submitted_inquiry %}
+            <span class="badge badge-success">Quote Request Received</span>
+            <h3 style="margin-top: 0.65rem;">Reference: {{ submitted_inquiry.reference_code }}</h3>
+            <p><strong>Route:</strong> {{ submitted_inquiry.pickup_city }} &rarr; {{ submitted_inquiry.delivery_city }}</p>
+            <p><strong>Service:</strong> {{ submitted_inquiry.get_service_type_display }}</p>
+            <p><strong>Estimated Weight:</strong> {{ submitted_inquiry.estimated_weight_kg }} kg</p>
+            <p><strong>Preferred Pickup:</strong> {{ submitted_inquiry.preferred_pickup_date }}</p>
+            <p>Our Transport Staff will review your cargo specs and follow up via email/phone. Register or sign in to manage future bookings online.</p>
+        {% else %}
+            <h3>What Happens Next?</h3>
+            <ul class="clean-list">
+                <li>Your request receives a unique reference ID immediately upon submission.</li>
+                <li>Transport Staff reviews route distance, cargo weight, and vehicle suitability.</li>
+                <li>You receive a clear quotation before any booking commitment.</li>
+            </ul>
+        {% endif %}
+
+        <hr style="border: 0; border-top: 1px solid var(--ccm-border); margin: 1.25rem 0;">
+
+        <h3>Already Have an Account?</h3>
+        <p>Registered customers can submit full transport requests, accept quotations, and track shipments in one portal.</p>
+        <div class="hero-actions">
+            <a href="{% url 'accounts:login' %}" class="btn btn-navy">Customer Login</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Register Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

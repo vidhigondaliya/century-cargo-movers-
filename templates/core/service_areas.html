@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Service Areas | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">Pickup &amp; Delivery Coverage</span>
+    <h1>Regional &amp; National Freight Service Areas</h1>
+    <p>Scheduled pickup windows and reliable transit corridors connecting major industrial and commercial centers.</p>
+    <div class="hero-actions">
+        <a href="{% url 'core:request_quote' %}" class="btn btn-primary">Check Route &amp; Request Quote</a>
+        <a href="{% url 'core:contact' %}" class="btn btn-secondary">Ask About Custom Lanes</a>
+    </div>
+</section>
+
+<section class="grid grid-3">
+    {% for zone in coverage_zones %}
+        <article class="card">
+            <span class="badge badge-success">Transit SLA: {{ zone.transit_sla }}</span>
+            <h3 style="margin-top: 0.65rem;">{{ zone.region }}</h3>
+            <p><strong>Covered Cities &amp; Hubs:</strong> {{ zone.cities }}</p>
+            <p><strong>Pickup Window:</strong> {{ zone.pickup_window }}</p>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="section-header">
+    <h2>Need Pickup Outside Listed Hubs?</h2>
+    <p>Our operations team arranges custom full-truckload dispatches for surrounding industrial estates.</p>
+</section>
+
+<div class="card">
+    <p>Call our dispatch desk at <strong>{{ contact.dispatch_phone }}</strong> or submit a quote request with your exact origin and destination pin codes.</p>
+    <div class="hero-actions" style="margin-top: 1rem;">
+        <a href="{% url 'core:request_quote' %}" class="btn btn-primary">Request Custom Route Quote</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Create Customer Account</a>
+    </div>
+</div>
+{% endblock %}

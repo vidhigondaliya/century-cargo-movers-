@@ -5,4 +5,5 @@ app_name = 'administration'
 
 urlpatterns = [
     path('', views.home, name='home'),
+    path('inquiries/', views.inquiries, name='inquiries'),
 ]

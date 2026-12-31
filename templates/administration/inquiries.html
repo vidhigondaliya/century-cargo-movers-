@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Public Inquiries | Century Cargo Movers{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <h1>Public Quote &amp; Contact Inquiries</h1>
+    <p>Staff and Administrator view of inquiries submitted from the public website.</p>
+</section>
+
+<section class="card" style="margin-bottom: 1.5rem;">
+    <h3>Recent Quote Inquiries ({{ quote_inquiries|length }})</h3>
+    {% if quote_inquiries %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Contact</th>
+                        <th>Route</th>
+                        <th>Service</th>
+                        <th>Weight (kg)</th>
+                        <th>Pickup Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in quote_inquiries %}
+                        <tr>
+                            <td><strong>{{ item.reference_code }}</strong></td>
+                            <td>{{ item.contact_name }} ({{ item.email }})</td>
+                            <td>{{ item.pickup_city }} &rarr; {{ item.delivery_city }}</td>
+                            <td>{{ item.get_service_type_display }}</td>
+                            <td>{{ item.estimated_weight_kg }}</td>
+                            <td>{{ item.preferred_pickup_date }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No public quote inquiries submitted yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h3>Recent Contact Messages ({{ contact_inquiries|length }})</h3>
+    {% if contact_inquiries %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in contact_inquiries %}
+                        <tr>
+                            <td><strong>{{ msg.full_name }}</strong></td>
+                            <td>{{ msg.email }}</td>
+                            <td>{{ msg.phone|default:"—" }}</td>
+                            <td>{{ msg.subject }}</td>
+                            <td>{{ msg.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No contact messages submitted yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
