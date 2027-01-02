@@ -3,9 +3,12 @@
 {% block title %}Sign In | Century Cargo Movers{% endblock %}
 
 {% block content %}
-<div class="card form-card">
-    <h1 style="margin-top: 0; color: var(--ccm-navy);">Sign In</h1>
-    <p>Access your Customer, Transport Staff, or Administrator portal.</p>
+<div class="card form-card dispatch-pass">
+    <div class="dispatch-pass__head">
+        <span class="dispatch-pass__tag">Portal Access Pass</span>
+        <h1>Sign In</h1>
+        <p>Access your Customer, Transport Staff, or Administrator portal.</p>
+    </div>
 
     <form method="post" novalidate>
         {% csrf_token %}
@@ -25,8 +28,8 @@
         <button type="submit" class="btn btn-primary">Sign In</button>
     </form>
 
-    <p style="margin-top: 1rem;">
+    <div class="dispatch-pass__foot">
         New customer? <a href="{% url 'accounts:register' %}">Create an account</a>.
-    </p>
+    </div>
 </div>
 {% endblock %}

@@ -8,8 +8,8 @@
     <p>Enter your Century Cargo Movers Tracking ID to check current shipment status.</p>
 </section>
 
-<div class="grid grid-2">
-    <div class="card form-card">
+<div class="waybill-grid">
+    <div class="card form-card waybill-panel">
         <form method="post" novalidate>
             {% csrf_token %}
             <div class="form-group">
@@ -24,10 +24,11 @@
         </form>
     </div>
 
-    <div class="card">
+    <div class="card waybill-panel {% if lookup_result %}waybill-panel--success{% else %}waybill-panel--brass{% endif %}">
         <h3>Lookup Result</h3>
+        <hr class="waybill-tear">
         {% if lookup_result %}
-            <p><span class="badge badge-success">{{ lookup_result.tracking_code }}</span></p>
+            <p><span class="waybill-ref">{{ lookup_result.tracking_code }}</span></p>
             <p><strong>{{ lookup_result.status }}</strong></p>
             <p>{{ lookup_result.detail }}</p>
         {% else %}

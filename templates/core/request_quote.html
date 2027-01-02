@@ -15,8 +15,8 @@
     </div>
 </section>
 
-<div class="grid grid-2">
-    <div class="card">
+<div class="waybill-grid">
+    <div class="card waybill-panel">
         <h3>Cargo &amp; Route Details</h3>
         <form method="post" novalidate>
             {% csrf_token %}
@@ -83,14 +83,14 @@
         </form>
     </div>
 
-    <div class="card">
+    <div class="card waybill-panel waybill-panel--brass">
         {% if submitted_inquiry %}
             <span class="badge badge-success">Quote Request Received</span>
-            <h3 style="margin-top: 0.65rem;">Reference: {{ submitted_inquiry.reference_code }}</h3>
+            <h3 style="margin-top: 0.65rem;">Reference: <span class="waybill-ref">{{ submitted_inquiry.reference_code }}</span></h3>
             <p><strong>Route:</strong> {{ submitted_inquiry.pickup_city }} &rarr; {{ submitted_inquiry.delivery_city }}</p>
             <p><strong>Service:</strong> {{ submitted_inquiry.get_service_type_display }}</p>
-            <p><strong>Estimated Weight:</strong> {{ submitted_inquiry.estimated_weight_kg }} kg</p>
-            <p><strong>Preferred Pickup:</strong> {{ submitted_inquiry.preferred_pickup_date }}</p>
+            <p><strong>Estimated Weight:</strong> <span class="tabular-data">{{ submitted_inquiry.estimated_weight_kg }}</span> kg</p>
+            <p><strong>Preferred Pickup:</strong> <span class="tabular-data">{{ submitted_inquiry.preferred_pickup_date }}</span></p>
             <p>Our Transport Staff will review your cargo specs and follow up via email/phone. Register or sign in to manage future bookings online.</p>
         {% else %}
             <h3>What Happens Next?</h3>
@@ -101,7 +101,7 @@
             </ul>
         {% endif %}
 
-        <hr style="border: 0; border-top: 1px solid var(--ccm-border); margin: 1.25rem 0;">
+        <hr class="waybill-tear">
 
         <h3>Already Have an Account?</h3>
         <p>Registered customers can submit full transport requests, accept quotations, and track shipments in one portal.</p>

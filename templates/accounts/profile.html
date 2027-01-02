@@ -8,8 +8,11 @@
     <p>Signed-in user details and assigned operational role.</p>
 </section>
 
-<div class="card form-card">
-    <p><strong>Username:</strong> {{ user.username }}</p>
+<div class="card form-card dispatch-pass">
+    <div class="dispatch-pass__head">
+        <span class="dispatch-pass__tag">Account Credentials</span>
+        <h2 style="margin: 0.35rem 0 0;">{{ user.username }}</h2>
+    </div>
     <p><strong>Full Name:</strong> {{ user.get_full_name|default:"Not provided" }}</p>
     <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
     <p><strong>Assigned Role:</strong> <span class="badge badge-success">{{ user_role }}</span></p>

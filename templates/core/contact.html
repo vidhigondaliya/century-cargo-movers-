@@ -8,8 +8,8 @@
     <p>Reach our dispatch desk for shipment support, custom freight lanes, or general business inquiries.</p>
 </section>
 
-<div class="grid grid-2">
-    <div class="card">
+<div class="waybill-grid">
+    <div class="card waybill-panel">
         <h3>Send Us a Message</h3>
         <form method="post" novalidate>
             {% csrf_token %}
@@ -27,16 +27,16 @@
         </form>
     </div>
 
-    <div class="card">
+    <div class="card waybill-panel waybill-panel--brass">
         <h3>Dispatch &amp; Office Contact Details</h3>
         <p><strong>Company:</strong> {{ contact.company_name }}</p>
         <p><strong>Address:</strong> {{ contact.address }}</p>
-        <p><strong>General Support:</strong> {{ contact.phone }}</p>
-        <p><strong>Urgent Dispatch Desk:</strong> {{ contact.dispatch_phone }}</p>
+        <p><strong>General Support:</strong> <span class="tabular-data">{{ contact.phone }}</span></p>
+        <p><strong>Urgent Dispatch Desk:</strong> <span class="tabular-data">{{ contact.dispatch_phone }}</span></p>
         <p><strong>Email:</strong> {{ contact.email }}</p>
         <p><strong>Operating Hours:</strong> {{ contact.hours }}</p>
 
-        <hr style="border: 0; border-top: 1px solid var(--ccm-border); margin: 1.25rem 0;">
+        <hr class="waybill-tear">
 
         <h3>Quick Links</h3>
         <div class="hero-actions">

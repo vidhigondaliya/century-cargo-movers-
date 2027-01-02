@@ -3,9 +3,12 @@
 {% block title %}Customer Registration | Century Cargo Movers{% endblock %}
 
 {% block content %}
-<div class="card form-card">
-    <h1 style="margin-top: 0; color: var(--ccm-navy);">Customer Registration</h1>
-    <p>Create a customer account to submit transport requests and track shipments.</p>
+<div class="card form-card dispatch-pass">
+    <div class="dispatch-pass__head">
+        <span class="dispatch-pass__tag">Shipper Onboarding</span>
+        <h1>Customer Registration</h1>
+        <p>Create a customer account to submit transport requests and track shipments.</p>
+    </div>
 
     <form method="post" novalidate>
         {% csrf_token %}
@@ -25,8 +28,8 @@
         <button type="submit" class="btn btn-primary">Register Account</button>
     </form>
 
-    <p style="margin-top: 1rem;">
+    <div class="dispatch-pass__foot">
         Already registered? <a href="{% url 'accounts:login' %}">Sign in</a>.
-    </p>
+    </div>
 </div>
 {% endblock %}

@@ -6,14 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Century Cargo Movers{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'images/logo.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="ccm-shell">
     <header class="site-header">
         <div class="container nav-bar">
             <a href="{% url 'core:home' %}" class="brand">
-                <img src="{% static 'images/logo.svg' %}" alt="Century Cargo Movers" class="brand-logo" width="40" height="40">
+                <span class="brand-seal">
+                    <img src="{% static 'images/logo.svg' %}" alt="Century Cargo Movers" class="brand-logo" width="38" height="38">
+                </span>
                 <span class="brand-text">
                     <span class="brand-name">Century Cargo</span>
                     <span class="brand-sub">Movers &amp; Logistics</span>
@@ -30,7 +35,7 @@
                 Menu
             </button>
 
-            <nav id="primary-nav" class="nav-menu" data-nav-menu aria-label="Primary Navigation">
+            <nav id="primary-nav" class="nav-menu nav-rail" data-nav-menu aria-label="Primary Navigation">
                 {% with current_url=request.resolver_match.view_name %}
                 <a href="{% url 'core:home' %}" class="nav-link {% if current_url == 'core:home' %}active{% endif %}">Home</a>
                 <a href="{% url 'core:about' %}" class="nav-link {% if current_url == 'core:about' %}active{% endif %}">About</a>
@@ -61,7 +66,7 @@
         </div>
     </header>
 
-    <main class="main-content">
+    <main class="main-content main-canvas">
         <div class="container">
             {% if messages %}
                 <ul class="messages-list" aria-live="polite">
@@ -75,7 +80,7 @@
         </div>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer footer-ledger">
         <div class="container footer-grid">
             <div>
                 <strong>Century Cargo Movers</strong>

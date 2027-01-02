@@ -3,22 +3,46 @@
 {% block title %}Home | Century Cargo Movers{% endblock %}
 
 {% block content %}
-<section class="hero">
-    <span class="hero-eyebrow">Trusted Freight &amp; Cargo Logistics</span>
-    <h1>Reliable Cargo Transport &amp; End-to-End Shipment Management</h1>
-    <p>
-        Century Cargo Movers delivers dependable full-truckload, part-load, and specialized commercial
-        freight across India&rsquo;s major industrial corridors&mdash;backed by transparent quotations and
-        real-time shipment tracking.
-    </p>
-    <div class="hero-actions">
-        <a href="{% url 'core:request_quote' %}" class="btn btn-primary">Request a Quote</a>
-        <a href="{% url 'transport_requests:home' %}" class="btn btn-secondary">Submit Transport Request</a>
-        <a href="{% url 'core:quick_track' %}" class="btn btn-secondary">Track Shipment</a>
-        {% if not user.is_authenticated %}
-            <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Customer Registration</a>
-        {% endif %}
+<section class="hero hero--split">
+    <div class="hero-lead">
+        <span class="hero-eyebrow">Trusted Freight &amp; Cargo Logistics</span>
+        <h1>Reliable Cargo Transport &amp; End-to-End Shipment Management</h1>
+        <p>
+            Century Cargo Movers delivers dependable full-truckload, part-load, and specialized commercial
+            freight across India&rsquo;s major industrial corridors&mdash;backed by transparent quotations and
+            real-time shipment tracking.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'core:request_quote' %}" class="btn btn-primary">Request a Quote</a>
+            <a href="{% url 'transport_requests:home' %}" class="btn btn-secondary">Submit Transport Request</a>
+            <a href="{% url 'core:quick_track' %}" class="btn btn-secondary">Track Shipment</a>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Customer Registration</a>
+            {% endif %}
+        </div>
     </div>
+
+    <aside class="hero-manifest" aria-label="Active Dispatch Corridors">
+        <div class="hero-manifest__head">
+            <span class="hero-manifest__title">Dispatch Manifest</span>
+            <span class="route-pulse">
+                <span class="route-pulse__dot" aria-hidden="true"></span>
+                Corridors Active
+            </span>
+        </div>
+        <ul class="route-lane-list">
+            {% for zone, cities in coverage_highlights %}
+                <li class="route-lane">
+                    <span class="route-lane__path">{{ zone }}</span>
+                    <span class="route-lane__meta">SCHEDULED</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="hero-manifest__foot">
+            <span>HUB: SURAT-01</span>
+            <span class="tabular-data">{{ contact.phone }}</span>
+        </div>
+    </aside>
 </section>
 
 <section class="section-header">
